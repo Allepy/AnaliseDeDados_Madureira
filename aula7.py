@@ -30,5 +30,24 @@ df_unido = pd.merge(df_clientes, df_pedidos, on='id_cliente', how='inner')
 print("\nRelatório com merge")
 print(df_unido[['nome', 'data_pedido', 'valor_total']].head())
 
+# Bônus Leve: Juntando 3 Tabelas
+# QUERY
+# A tabela pedidos tem id_cliente E id_produto. Podemos ligar as 3 juntas!
+# SELECT c.nome As cliente, pr.nome AS produto, p.valor_total
 
+
+# Bônus Leve: Juntando 3 Tabelas via SQL
+query_3_tabelas = """
+SELECT
+    c.nome AS cliente,
+    pr.nome AS produto,
+    p.valor_total
+FROM pedidos p
+JOIN clientes c ON p.id_cliente = c.id_cliente
+JOIN produtos pr ON p.id_produto = pr.id_produto
+"""
+
+df_3_tabelas = pd.read_sql_query(query_3_tabelas, conexao)
+print("\nRelatório com 3 tabelas (SQL):")
+print(df_3_tabelas.head())
 
